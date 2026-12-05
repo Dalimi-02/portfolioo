@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dalimi Sonowal Portfolio</title>
+<meta name="description" content="Dalimi Sonowal, software engineer building Next.js, React and TypeScript web experiences and agentic AI systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident engineer, precise, a little playful in motion
+   IDEA: a live agent: one core with tools in orbit, wired by tool calls (MCP)
+   PICTURE: full-bleed Three.js scene that turns and re-wires as you scroll
+   COLOUR and TYPE: white, black, signal red #e4002b, one grey; night #0e0e0e. Archivo wide 800 + Archivo
+   LAYOUT: strict left edge, big hanging numerals, thick top rules, content to 1240px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--grey:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#0b0b0b,#f2f2f2);--soft:light-dark(#f1f1f1,#1a1a1a);--red:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(48px,7vw,104px) 0;border-top:6px solid var(--line)}
+.rv{opacity:0;transform:translateY(28px)}.no-js .rv,.rm .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="no-js">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='12px'" onblur="this.style.left='-999px'">Skip to content</a>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font-weight:800;font-stretch:125%;text-decoration:none;font-size:18px}.logo b{color:var(--red)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:600;font-size:15px}
+.nav ul a:hover{color:var(--red)}
+@media(max-width:600px){.nav ul li:not(:last-child){display:none}}
+</style>
+<nav class="nav" aria-label="Main"><div class="wrap">
+<a class="logo" href="#top">DALIMI<b>.</b></a>
+<ul><li><a href="#work">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#stack">Stack</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:96px 0 clamp(36px,6vw,72px);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;z-index:2;width:100%;pointer-events:none}
+.hero .wrap *{pointer-events:auto}
+.tag{display:inline-flex;gap:10px;align-items:center;font-weight:600;font-size:15px;margin-bottom:18px}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 var(--red);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}}
+.hero h1{font-size:clamp(44px,6.4vw,96px);letter-spacing:-.02em;max-width:11ch}
+@media(min-width:761px){.hero .wrap>*{max-width:58%}}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:54ch;margin:22px 0 28px;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:4px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .2s,background .2s,color .2s}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{transform:translateY(-2px)}.btn:not(.p):hover{background:var(--ink);color:var(--bg)}
+.hint{position:absolute;right:max(5vw,16px);bottom:28px;z-index:2;font-size:13px;color:var(--grey);writing-mode:vertical-rl}
+@media(max-width:600px){.hero{align-items:flex-end}.hint{display:none}}
+</style>
+<header class="hero" id="top">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="tag"><i></i> Open to remote roles, worldwide</div>
+<h1>Dalimi Sonowal builds the web <span>with agents.</span></h1>
+<p>Software engineer shipping Next.js, React and TypeScript experiences, and the agentic systems behind them: LLM APIs, tool calling and MCP.</p>
+<div class="cta"><a class="btn p" href="#work">See the work</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+<div class="hint">Scroll, the agent rewires</div>
+</header>
+
+<main id="main">
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about h2{font-size:clamp(32px,4.4vw,52px)}
+.about p{margin:0 0 16px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border-top:2px solid var(--line)}
+.facts div{padding:16px 16px 0 0}
+.facts b{display:block;font-size:clamp(30px,4vw,44px);font-stretch:118%;font-weight:800;line-height:1}
+.facts span{font-size:14px;color:var(--grey)}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" aria-labelledby="ab"><div class="wrap">
+<h2 id="ab" class="rv">Engineering, design sense and growth, in one loop.</h2>
+<div class="rv">
+<p>I'm a Computer Science graduate from NIT Silchar. I build web products end to end, from the interface and API integrations to CI/CD and debugging in production.</p>
+<p>At Mercor I evaluate AI coding agents every day: I find where generated code breaks, work out why, and write it up clearly. That habit shapes how I build with AI-native tools. I let agents move fast and keep a human in the loop for anything that ships.</p>
+<div class="facts">
+<div><b>40%</b><span>more relevant AI feedback in my interview app</span></div>
+<div><b>3×</b><span>faster queries in my Go search engine</span></div>
+<div><b>500+</b><span>attendees at the tech fest I co-ran</span></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.work h2,.xp h2,.stack h2,.contact h2{font-size:clamp(34px,5vw,56px);margin-bottom:clamp(28px,4vw,48px)}
+.proj{display:grid;grid-template-columns:clamp(64px,10vw,140px) minmax(0,1fr) minmax(0,.9fr);gap:clamp(16px,3vw,40px);padding:28px 0;border-top:2px solid var(--line);align-items:start}
+.proj .n{font-size:clamp(48px,7vw,96px);font-weight:800;font-stretch:125%;line-height:.85;color:var(--red)}
+.proj h3{font-size:clamp(22px,2.4vw,30px);margin-bottom:10px}
+.proj p{margin:0 0 12px;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.chips li{font-size:13px;font-weight:600;padding:5px 10px;background:var(--soft);border-radius:2px}
+.proj ul.pts{margin:0;padding-left:18px;color:var(--grey);font-size:15px}
+.proj ul.pts li{margin-bottom:6px}
+.proj:hover .n{transform:translateX(6px)}.proj .n{transition:transform .3s}
+@media(max-width:860px){.proj{grid-template-columns:clamp(56px,12vw,90px) minmax(0,1fr)}.proj ul.pts{grid-column:2}}
+</style>
+<section class="band work" id="work" aria-labelledby="wk"><div class="wrap">
+<h2 id="wk" class="rv">Selected work</h2>
+<div id="projects"></div>
+</div></section>
+
+<style>
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,4vw,56px);padding:26px 0;border-top:2px solid var(--line)}
+.job h3{font-size:22px}.job .when{color:var(--grey);font-size:15px;margin-top:6px;white-space:nowrap}
+.job ul{margin:0;padding-left:18px}.job li{margin-bottom:8px;max-width:66ch}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band xp" id="experience" aria-labelledby="xp"><div class="wrap">
+<h2 id="xp" class="rv">Experience</h2>
+<div id="jobs"></div>
+</div></section>
+
+<style>
+.stack .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.stack .cell{background:var(--bg);padding:24px}
+.stack h3{font-size:17px;margin-bottom:14px;font-stretch:112%}
+.stack .cell:hover{background:var(--soft)}
+</style>
+<section class="band stack" id="stack" aria-labelledby="st"><div class="wrap">
+<h2 id="st" class="rv">The stack I ship with</h2>
+<div class="grid rv" id="skills"></div>
+</div></section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg);border-top:none}
+.contact h2{font-size:clamp(40px,7vw,96px);max-width:12ch}
+.contact h2 span{color:var(--red)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;border-top:2px solid var(--bg)}
+.links a{display:block;padding:20px 16px 20px 0;text-decoration:none;min-height:44px}
+.links small{display:block;font-size:13px;opacity:.7;margin-bottom:4px}
+.links strong{font-size:17px;overflow-wrap:anywhere}
+.links a:hover strong{color:var(--red)}
+.contact .btn{border-color:var(--bg);margin-top:24px}
+.contact .btn:not(.p):hover{background:var(--bg);color:var(--ink)}
+footer{padding:22px 0;font-size:13px;color:var(--grey)}
+</style>
+<section class="band contact" id="contact" aria-labelledby="ct"><div class="wrap">
+<h2 id="ct" class="rv">Let's build something <span>fast and beautiful.</span></h2>
+<div class="links rv">
+<a href="mailto:dalimisonowal33@gmail.com"><small>Email</small><strong>dalimisonowal33@gmail.com</strong></a>
+<a href="https://www.linkedin.com/in/dalimi-sonowal-701457235"><small>LinkedIn</small><strong>dalimi-sonowal-701457235</strong></a>
+<a href="https://github.com/Dalimi-02"><small>GitHub</small><strong>github.com/Dalimi-02</strong></a>
+<a href="tel:+916901680957"><small>Phone</small><strong>+91 6901680957</strong></a>
+</div>
+<button class="btn" id="copy" type="button">Copy email</button>
+</div></section>
+</main>
+<footer><div class="wrap">Dalimi Sonowal, Assam, India. Built with Three.js and GSAP; respects reduced-motion settings.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const projects=[
+{t:'MCP Server for Agentic App Integration',d:'A Model Context Protocol server, built with FastMCP, that plugs third-party web and desktop apps into a sandbox so AI agents can drive them through tool calls.',tags:['Python','FastMCP','MCP','Docker','Linux'],pts:['Custom tools and resources for structured LLM tool calling','Populate and snapshot hooks keep app state reliable across sessions','Fixed Docker build, runtime and permission failures from logs and minimal repros']},
+{t:'AI Mock Interview App',d:'A production web app where job seekers practise role-specific interviews with a Gemini-powered interviewer, then get feedback on every answer.',tags:['TypeScript','React','Gemini API','Vercel','CI/CD'],pts:['Multi-turn prompt engineering for realistic interviews','React dashboard to create interviews by role and job description','Per-question AI feedback, about 40% more relevant','Deployed on Vercel with CI/CD and zero-downtime releases']},
+{t:'NFT Music Landing Page',d:'A marketing-style landing page for an NFT music concept, designed, built and deployed during the HTMX Hackathon.',tags:['TypeScript','HTMX','Deno'],pts:['Completion certificate awarded by deco.cx','Designed for a single, clear call to action']},
+{t:'Full-Text Search Engine',d:'A keyword search engine in Go with an optimised inverted index, released as open source.',tags:['Go','Algorithms','Testing'],pts:['About 3× faster query throughput on large corpora','Configurable pipeline stages with full unit test coverage']}
+];
+const jobs=[
+{r:'AI Technical Evaluator',c:'Mercor, remote',w:'2026 – present',pts:['Review and debug AI-generated code and CLI tools, finding the root cause of failures in correctness, performance and UX.','Run structured evaluations of AI coding agents as the human-in-the-loop reviewer; my feedback feeds RLHF-style training.','Write clear reports on where and why output failed, including security issues, before anything reaches users.']},
+{r:'Software Engineering Intern (AI/ML)',c:'S.N. Bose Summer Internship, NIT Silchar',w:'Jun – Jul 2024',pts:['Built and shipped the AI Mock Interview app in TypeScript and React with the Gemini API.','Deployed to Vercel with CI/CD; debugged REST API integrations and configuration in production.']},
+{r:'Co-Head, Event Management',c:'Incandescence Tech Fest, NIT Silchar',w:'2024',pts:['Coordinated design, content and outreach teams for a 500+ participant technical event.']}
+];
+const skills=[
+['Web & frontend',['Next.js','React','TypeScript','JavaScript','HTML & CSS','Responsive design','Three.js','GSAP']],
+['AI-native & agentic',['Claude Code','Cursor','OpenAI & Gemini APIs','Tool calling','MCP / FastMCP','LLM evaluation','Human-in-the-loop']],
+['Backend & integrations',['REST APIs','Webhooks','Node.js','FastAPI','PostgreSQL','MySQL']],
+['Ship & operate',['Vercel','GitHub Actions','Docker','AWS EC2','Linux','Log analysis']]
+];
+const chips=a=>'<ul class="chips">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+document.getElementById('projects').innerHTML=projects.map((p,i)=>`<article class="proj rv"><div class="n" aria-hidden="true">${String(i+1).padStart(2,'0')}</div><div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${chips(p.tags)}</div><ul class="pts">${p.pts.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></article>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job rv"><div><h3>${esc(j.r)}</h3><div>${esc(j.c)}</div><div class="when">${esc(j.w)}</div></div><ul>${j.pts.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></article>`).join('');
+document.getElementById('skills').innerHTML=skills.map(([h,a])=>`<div class="cell"><h3>${esc(h)}</h3>${chips(a)}</div>`).join('');
+
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('dalimisonowal33@gmail.com');btn.textContent='Copied'}catch(e){btn.textContent='dalimisonowal33@gmail.com'}setTimeout(()=>btn.textContent='Copy email',2200)});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.body.classList.remove('no-js');
+if(reduce)document.body.classList.add('rm');
+const hasG=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
+if(hasG)gsap.registerPlugin(ScrollTrigger);
+if(hasG&&!reduce){
+  gsap.utils.toArray('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+}else document.querySelectorAll('.rv').forEach(el=>{el.style.opacity=1;el.style.transform='none'});
+
+const cv=document.getElementById('scene');
+let ok=typeof THREE!=='undefined';
+let renderer;
+if(ok){try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){ok=false}}
+if(ok){
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.set(0,0,9);
+    const RED=new THREE.Color('#e4002b');
+  const root=new THREE.Group();scene.add(root);
+
+  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35,1),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.35,metalness:.2,flatShading:true}));
+  const shell=new THREE.Mesh(new THREE.IcosahedronGeometry(1.75,1),new THREE.MeshBasicMaterial({color:RED,wireframe:true,transparent:true,opacity:.85}));
+  root.add(core,shell);
+
+  const tools=[],N=8,orb=new THREE.Group();root.add(orb);
+  const lineMat=new THREE.LineBasicMaterial({color:RED,transparent:true,opacity:.5});
+  for(let i=0;i<N;i++){
+    const m=new THREE.Mesh(new THREE.BoxGeometry(.32,.32,.32),new THREE.MeshStandardMaterial({color:0x111111,roughness:.4,flatShading:true}));
+    const a=i/N*Math.PI*2,r=3+(i%2)*.7,y=Math.sin(i*1.7)*1.2;
+    m.userData={a,r,y,s:.25+(i%3)*.08};
+    const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);
+    const l=new THREE.Line(g,lineMat);orb.add(m,l);tools.push({m,l});
+  }
+  const pulses=tools.map(()=>{const p=new THREE.Mesh(new THREE.SphereGeometry(.06,10,10),new THREE.MeshBasicMaterial({color:RED}));orb.add(p);return p});
+
+  const pc=600,pos=new Float32Array(pc*3);
+  for(let i=0;i<pc;i++){const r=6+Math.random()*10,t=Math.random()*Math.PI*2,f=Math.acos(2*Math.random()-1);pos[i*3]=r*Math.sin(f)*Math.cos(t);pos[i*3+1]=r*Math.sin(f)*Math.sin(t);pos[i*3+2]=r*Math.cos(f)}
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:.035,color:0x888888,transparent:true,opacity:.7}));scene.add(dust);
+
+  const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(4,5,6);
+  const rim=new THREE.PointLight(0xe4002b,2.2,20);rim.position.set(-4,-2,3);
+  scene.add(key,rim,new THREE.AmbientLight(0xffffff,.35));
+
+  const theme=()=>{const dark=getComputedStyle(document.body).backgroundColor!=='rgb(255, 255, 255)';
+    core.material.color.set(dark?0xf2f2f2:0xffffff);tools.forEach(t=>t.m.material.color.set(dark?0xf2f2f2:0x111111));dust.material.color.set(dark?0x777777:0x999999)};
+  theme();
+  const themeObs=new MutationObserver(theme);themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);
+
+  let redraw=null;
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
+    if(redraw)requestAnimationFrame(redraw);const narrow=w<760;root.position.set(narrow?0:3.3,narrow?1.4:.3,0);root.scale.setScalar(narrow?.72:1);cam.updateProjectionMatrix()};
+  const sizeObs=new ResizeObserver(fit);sizeObs.observe(cv);fit();
+
+  const st={spin:0,spread:1,tilt:0};
+  if(hasG&&!reduce){
+    gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}})
+      .to(st,{spin:Math.PI*1.4,spread:1.6,tilt:.6,ease:'none'},0)
+      .to(cam.position,{z:11,ease:'none'},0);
+  }
+  const mouse={x:0,y:0};
+  addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5},{passive:true});
+
+  let visible=true;
+  const visObs=new IntersectionObserver(es=>{visible=es[0].isIntersecting});visObs.observe(cv);
+  const clock=new THREE.Clock(),tmp=new THREE.Vector3();
+  const frame=()=>{
+    const t=reduce?0:clock.getElapsedTime();
+    shell.rotation.set(t*.15+st.tilt,t*.2+st.spin,0);
+    core.rotation.set(-t*.1,-t*.12+st.spin*.5,0);
+    tools.forEach(({m,l},i)=>{const u=m.userData,a=u.a+t*u.s*.5+st.spin*.3,r=u.r*st.spread;
+      m.position.set(Math.cos(a)*r,u.y*st.spread+Math.sin(t+i)*.15,Math.sin(a)*r);m.rotation.set(t*.6+i,t*.4,0);
+      const p=l.geometry.attributes.position;p.setXYZ(1,m.position.x,m.position.y,m.position.z);p.needsUpdate=true;
+      const k=((t*.45+i/N)%1);tmp.copy(m.position).multiplyScalar(k);pulses[i].position.copy(tmp);pulses[i].visible=!reduce});
+    root.rotation.x+=((mouse.y*.35)-root.rotation.x)*.05;root.rotation.y+=((mouse.x*.5)-root.rotation.y)*.05;
+    dust.rotation.y=t*.02;
+    renderer.render(scene,cam);
+  };
+  if(reduce){redraw=frame;frame()}
+  else renderer.setAnimationLoop(()=>{if(visible)frame()});
+}else{cv.style.background='radial-gradient(circle at 70% 40%,rgba(228,0,43,.25),transparent 55%)'}
+}
+</script>
+</body>
+</html>
